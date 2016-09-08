@@ -16,37 +16,34 @@
  3. 强烈建议上传底盘状态寄存器的时候上传所有信息，有些没有用到的信息可以赋0处理。
  
 底盘状态寄存器的结构体如下：
-
- >   #pragma pack(push, 1) 
->     typedef struct
->     {
->     	u8 deviceAddr;	//  cmd
->     	u8 functionCode;	// sub cmd
->     	u16 startAddr;		//sub sub cmd
->     	u32 len;
->     }SdkProtocolHeader;
->     
->     typedef struct
->     {
->     	u16 ultrasound[8];
->     	u8 dropSensor;
->     	u16 irSensor;
->     	u8 collisionSensor;
->     	s16 angularPos;
->     	s32 leftEncoderPos;                  //当前左边里程计的积分位置
->     	s32 rightEncoderPos;                  //当前右边里程计的积分位置
->     	s32 lineVelocity;
->     	s32 angularVelocity;
->     	u8 chargeStatus;
->     	u8 batteryStatus;
->     	u8 pickupStatus;
->     	u16 errorState;
->     }ChassisStatusRegister;
->     
->     typedef struct
->     {
->     	SdkProtocolHeader header;
->     	ChassisStatusRegister status;
->     	u8 error;
->     }ChassisDataInfo;
->     #pragma pack(pop)
+`#pragma pack(push, 1) `
+`typedef struct`
+`{`
+    `u8 deviceAddr;  //  cmd`
+    `u8 functionCode;    // sub cmd`
+    `u16 startAddr;      //sub sub cmd`
+    `u32 len;`
+`}SdkProtocolHeader;`
+`typedef struct`
+`{`
+    `u16 ultrasound[8];`
+    `u8 dropSensor;`
+    `u16 irSensor;`
+    `u8 collisionSensor;`
+    `s16 angularPos;`
+    `s32 leftEncoderPos;                  //当前左边里程计的积分位置`
+    `s32 rightEncoderPos;                  //当前右边里程计的积分位置`
+    `s32 lineVelocity;`
+    `s32 angularVelocity;`
+    `u8 chargeStatus;`
+    `u8 batteryStatus;`
+    `u8 pickupStatus;`
+    `u16 errorState;`
+`}ChassisStatusRegister;`
+`typedef struct`
+`{`
+    `SdkProtocolHeader header;`
+    `ChassisStatusRegister status;`
+    `u8 error;`
+`}ChassisDataInfo;`
+`#pragma pack(pop)`
